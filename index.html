@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Wang</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f8f8;
+      --border: #e8e8e8;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #1a56db;
+      --font: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav .logo {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 0.15s;
+    }
+
+    nav ul a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ── Sections ── */
+    section { padding: 80px 2rem; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      padding: 100px 2rem 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #hero .container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    #hero .eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    #hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    #hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #333;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: #ccc;
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    /* ── Section heading ── */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Projects ── */
+    #projects { border-bottom: 1px solid var(--border); }
+
+    .project-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: var(--bg);
+    }
+
+    .project-card:hover {
+      border-color: #ccc;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .project-link {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .project-link:hover { color: var(--accent); }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ── About ── */
+    #about { border-bottom: 1px solid var(--border); }
+
+    #about p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-item {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    /* ── Connect ── */
+    #connect {}
+
+    #connect p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 2rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .connect-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .connect-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .connect-card:hover {
+      border-color: #bbb;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .connect-card .label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .connect-card .sublabel {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      nav ul { gap: 1.25rem; }
+      section { padding: 60px 1.25rem; }
+      #hero { padding: 70px 1.25rem 60px; }
+      .project-header { flex-direction: column; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <span class="logo">Kevin Wang</span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <span class="eyebrow">University of Chicago · Booth School of Business</span>
+      <h1>Kevin Wang</h1>
+      <p>Data scientist and MBA candidate with a focus on machine learning, time series analysis, and data engineering. I build end-to-end pipelines and analytical models that turn messy real-world data into decisions.</p>
+      <div class="hero-links">
+        <a href="https://github.com/kwang101-cb" target="_blank" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/kevin-wang-b6bb95111/" target="_blank" class="btn btn-outline">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">About</p>
+      <p>I'm a student at the University of Chicago Booth School of Business with a background in quantitative analysis and applied data science. My coursework and projects span machine learning, econometrics, and large-scale data pipelines.</p>
+      <p>I'm drawn to problems where data can meaningfully change how decisions get made — whether that's modeling the impact of congestion pricing on urban mobility, tracking structural breaks in global trade, or building infrastructure that makes health data actionable for policymakers.</p>
+      <div class="skills-grid">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">R</span>
+        <span class="skill-item">SQL</span>
+        <span class="skill-item">PySpark</span>
+        <span class="skill-item">Databricks</span>
+        <span class="skill-item">Delta Lake</span>
+        <span class="skill-item">LightGBM</span>
+        <span class="skill-item">ARIMA / SARIMA</span>
+        <span class="skill-item">Streamlit</span>
+        <span class="skill-item">Jupyter</span>
+        <span class="skill-item">Apache Spark</span>
+        <span class="skill-item">Machine Learning</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">Projects</p>
+      <div class="project-grid">
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">BRFSS Public Health Data Pipeline</span>
+            <a href="https://github.com/kwang101-cb/DataEngineering_Final" target="_blank" class="project-link">View on GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Built a full medallion-architecture (bronze → silver → gold) data pipeline on Databricks Unity Catalog using the CDC's Behavioral Risk Factor Surveillance System (457K respondent records, 345 variables). Produced three downstream outputs — a behavioral risk clustering analysis, a state-level benchmarking dashboard, and a preventive care gap report — packaged as an interactive Streamlit app to help public health departments allocate chronic disease prevention budgets more effectively.
+          </p>
+          <div class="tags">
+            <span class="tag">PySpark</span>
+            <span class="tag">Databricks</span>
+            <span class="tag">Delta Lake</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Data Engineering</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">NYC Taxi Demand & Congestion Pricing Analysis</span>
+            <a href="https://github.com/kwang101-cb/ML1-FinalProject" target="_blank" class="project-link">View on GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Applied machine learning techniques to NYC TLC trip-level data (2024–2025) to model the behavioral and demand effects of the city's new congestion pricing policy. Built LightGBM models for demand forecasting and developed a price elasticity model to quantify how fare sensitivity varies across trip types, times of day, and city zones.
+          </p>
+          <div class="tags">
+            <span class="tag">LightGBM</span>
+            <span class="tag">Python</span>
+            <span class="tag">Price Elasticity</span>
+            <span class="tag">Forecasting</span>
+            <span class="tag">EDA</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-title">US–China Trade: Time Series Analysis (1985–2025)</span>
+            <a href="https://github.com/kwang101-cb/Timeseries-FinalProject" target="_blank" class="project-link">View on GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Analyzed 40 years of monthly US goods imports from China (FRED IMPCH series) using ARIMA, exponential smoothing, and state-space models. The analysis identifies structural breaks tied to tariff waves, the 2018–2019 trade war, and pandemic-era supply chain disruptions, separating seasonal patterns from long-run trend shifts in bilateral trade volume.
+          </p>
+          <div class="tags">
+            <span class="tag">R</span>
+            <span class="tag">ARIMA</span>
+            <span class="tag">Exponential Smoothing</span>
+            <span class="tag">State-Space Models</span>
+            <span class="tag">FRED Data</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect -->
+  <section id="connect">
+    <div class="container">
+      <p class="section-label">Connect</p>
+      <p>Open to conversations about data science, analytics, and where I can contribute. Feel free to reach out or follow along on LinkedIn and GitHub.</p>
+      <div class="connect-links">
+        <a href="mailto:anzhewang@gmail.com" class="connect-card">
+          <span class="label">Email</span>
+          <span class="sublabel">anzhewang@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/kevin-wang-b6bb95111/" target="_blank" class="connect-card">
+          <span class="label">LinkedIn</span>
+          <span class="sublabel">Posts, updates & experience</span>
+        </a>
+        <a href="https://github.com/kwang101-cb" target="_blank" class="connect-card">
+          <span class="label">GitHub</span>
+          <span class="sublabel">Code & projects</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Kevin Wang · University of Chicago Booth School of Business
+  </footer>
+
+</body>
+</html>
