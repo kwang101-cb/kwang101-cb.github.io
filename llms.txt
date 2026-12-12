@@ -1,0 +1,35 @@
+# Kevin Wang
+
+> MBA (Booth) + MS in Applied Data Science at the University of Chicago (2025-2027). Previously Databricks, Scale AI, Slalom Consulting and Amazon. Works where machine learning, data platforms and real users meet.
+
+- Website: https://kwang101-cb.github.io/
+- GitHub: https://github.com/kwang101-cb
+- LinkedIn: https://www.linkedin.com/in/kevin-wang-b6bb95111/
+- Email: kevin_awang@yahoo.com
+
+## Experience
+
+- Delivery Solutions Architect, Databricks (Jan 2024 - present): team's designated expert for ML / AI workloads; built features and services that led energy clients to migrate to Databricks; turned customer feedback into product features.
+- Technical Project Manager, Generative AI, Scale AI (Jul - Oct 2023): led 650 contractors labeling LLM training data; process changes improved accuracy by up to 20% on specialized use cases.
+- Principal, Slalom Consulting (2021 - 2023): led 10 software engineers delivering customer integrations; set architecture; supported sales.
+- Solutions Architect, Amazon (2019 - 2021): built AI solutions used by 200+ energy customers for seismic data; first of starting cohort to be promoted.
+
+## Education
+
+- University of Chicago: joint MBA (Booth) and MS in Applied Data Science, expected June 2027.
+- University of Texas at Austin: BBA Investment Finance, minor in Computer Science (2015 - 2019).
+- Harvard CORe program with honors (2023). Google Cloud and AWS certifications (2019 - 2024).
+
+## Projects
+
+- [FIFA Vision](https://github.com/kwang101-cb/Fifa-Vision) (team of 4): shot-outcome prediction and soccer-to-anime style transfer. Kevin built the style-transfer pipeline (CycleGAN, diffusion + LoRA, Databricks H100 GPUs, MLflow). Video-only shot models were close to chance (ROC-AUC 0.565); shot geometry did better.
+- [Speech Emotion Recognition](https://github.com/ymao21/Speech-Emotion-Recognition-) (team of 4): 8 emotions from audio. Kevin built the initial pipeline and an LSTM over MFCC sequences (55% accuracy); the team's best model, a CNN-BiLSTM, reached 65.6% on a random (not speaker-independent) split.
+- [Public Health Data Platform](https://github.com/kwang101-cb/DataEngineering_Final) (team): medallion pipeline on Databricks over 457K CDC survey responses, star schema and Streamlit dashboard. Kevin worked on ingestion, SQL and the app.
+- [NYC Congestion Pricing](https://github.com/kwang101-cb/ML1-FinalProject) (team): demand forecasting and price elasticity on taxi data. Kevin handled initial data load, PCA and demand-impact modeling.
+- [US Imports from China forecasting](https://github.com/kwang101-cb/Timeseries-FinalProject) (team of 3): 1985-2025 time series in R. Kevin built dynamic harmonic regression and ARIMAX intervention models; seasonal ARIMA performed best.
+- [Charter CRM backend](https://github.com/kwang101-cb/charter-backend) (personal): TypeScript GraphQL API with PostgreSQL and OAuth integrations.
+- [Wedding website](https://github.com/kwang101-cb/katkev-wedding) (personal): React and TypeScript on AWS S3 + CloudFront with GitHub Actions.
+
+## Coursework builds
+
+Multimodal product search (CLIP, DINOv2); transformer NLP and translation; retrieval-augmented generation; reinforcement learning; neural networks, VAEs and hyperparameter tuning; optimization and simulation; data warehousing, graph databases and ingestion.

@@ -3,505 +3,728 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kevin Wang</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <title>Kevin Wang · ML, Data & Solutions Architecture</title>
+  <meta name="description" content="Kevin Wang: MBA + MS Applied Data Science at UChicago. Previously Databricks, Scale AI, Slalom and Amazon. Projects in computer vision, speech, forecasting and data engineering." />
+  <meta property="og:title" content="Kevin Wang · Portfolio" />
+  <meta property="og:description" content="I turn messy data into working ML systems. Explore projects by skill or by the role you're hiring for." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kwang101-cb.github.io/" />
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text profile" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kevin Wang",
+    "url": "https://kwang101-cb.github.io/",
+    "email": "mailto:kevin_awang@yahoo.com",
+    "sameAs": ["https://github.com/kwang101-cb", "https://www.linkedin.com/in/kevin-wang-b6bb95111/"],
+    "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "The University of Texas at Austin" }],
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Chicago (Booth MBA + MS in Applied Data Science, expected June 2027)" },
+    "knowsAbout": ["Machine Learning", "Computer Vision", "Speech Recognition", "Time Series Forecasting", "Data Engineering", "Databricks", "Apache Spark", "Generative AI", "Cloud Solutions Architecture", "Technical Program Management"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #ffffff;
-      --surface: #f8f8f8;
-      --border: #e8e8e8;
-      --text: #111111;
-      --muted: #666666;
-      --accent: #1a56db;
-      --font: 'Inter', system-ui, sans-serif;
+      --bg: #fdfbf8;
+      --surface: #f4f0ea;
+      --card: #ffffff;
+      --border: #e6e0d7;
+      --text: #1c1917;
+      --muted: #645e57;
+      --accent: #800000;
+      --accent-soft: #f6e9e6;
+      --on-accent: #ffffff;
+      --bar: #b9b1a6;
+      --serif: 'Fraunces', Georgia, serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #141211;
+      --surface: #1f1c1a;
+      --card: #1a1816;
+      --border: #332e2a;
+      --text: #f1ede8;
+      --muted: #a8a099;
+      --accent: #e8877c;
+      --accent-soft: #33201e;
+      --on-accent: #1a0c0a;
+      --bar: #5a534d;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
 
     body {
-      font-family: var(--font);
+      font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
 
-    /* ── Nav ── */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    nav .logo {
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-    }
-
-    nav ul a {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 400;
-      transition: color 0.15s;
-    }
-
-    nav ul a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* ── Sections ── */
-    section { padding: 80px 2rem; }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    /* ── Hero ── */
-    #hero {
-      padding: 100px 2rem 80px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    #hero .container {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    #hero .eyebrow {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    #hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    #hero p {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 520px;
-      line-height: 1.7;
-    }
-
-    .hero-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 0.5rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.15s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #333;
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: transparent;
-    }
-
-    .btn-outline:hover {
-      border-color: #ccc;
-      background: var(--surface);
-      text-decoration: none;
-    }
-
-    /* ── Section heading ── */
-    .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-    }
-
-    /* ── Projects ── */
-    #projects { border-bottom: 1px solid var(--border); }
-
-    .project-grid {
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    .project-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem 2rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      position: sticky; top: 0; z-index: 10;
       background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem; height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     }
+    nav .logo { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--text); white-space: nowrap; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; align-items: center; }
+    nav ul a { color: var(--muted); font-size: 14px; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+    #theme { background: none; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; padding: 0.25rem 0.6rem; }
 
-    .project-card:hover {
-      border-color: #ccc;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    section { padding: 72px 1.5rem; border-bottom: 1px solid var(--border); }
+    .container { max-width: 880px; margin: 0 auto; }
+    h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); margin-bottom: 1.25rem; }
+    h2 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+    .lede { color: var(--muted); margin-bottom: 1.75rem; max-width: 620px; }
+    .eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 1rem; }
+
+    #hero { padding-top: 88px; }
+    #hero p { font-size: 17px; color: var(--muted); max-width: 640px; margin-bottom: 1rem; }
+    #hero p strong { color: var(--text); font-weight: 600; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-block; padding: 0.55rem 1.1rem; border-radius: 7px; font-size: 14px; font-weight: 500;
+      border: 1px solid var(--border); color: var(--text); background: var(--card);
     }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 2.5rem; list-style: none; }
+    .stats li { background: var(--card); padding: 1rem 1.2rem; }
+    .stats b { font-family: var(--serif); font-size: 1.6rem; display: block; line-height: 1.3; }
+    .stats span { font-size: 13px; color: var(--muted); display: block; line-height: 1.5; }
+
+    /* Lens + skills */
+    #explore { background: var(--surface); }
+    .chip {
+      border: 1px solid var(--border); background: var(--card); border-radius: 999px;
+      padding: 0.35rem 0.85rem; font-size: 13px; font-weight: 500;
     }
+    .chip:hover { border-color: var(--accent); }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .chip small { opacity: 0.65; margin-left: 0.25rem; font-size: 11px; }
+    .filter-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin: 1.5rem 0 0.6rem; }
+    #pitch { margin-top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; }
+    #pitch a { white-space: nowrap; }
 
-    .project-title {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
+    /* Projects */
+    .projects { display: grid; gap: 1.25rem; }
+    .project { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem 1.75rem; }
+    .project-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; margin-bottom: 0.3rem; }
+    .project-head a { font-size: 13px; white-space: nowrap; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 0.8rem; }
+    .project > p { margin-bottom: 0.9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; }
+    .tags li button { font-size: 12px; font-weight: 500; padding: 0.15rem 0.6rem; border-radius: 4px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .tags li button:hover { color: var(--accent); border-color: var(--accent); }
 
-    .project-link {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
+    details { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+    summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); }
+    details dl { margin-top: 0.8rem; }
+    details dt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-top: 0.9rem; }
+    details dd { font-size: 14px; }
 
-    .project-link:hover { color: var(--accent); }
+    /* Result charts (plain tables without JavaScript) */
+    .results { margin-top: 1.1rem; }
+    .results-title { font-size: 13px; font-weight: 600; margin-bottom: 0.4rem; }
+    .results table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .results th, .results td { text-align: left; padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--border); }
+    .results .note { font-size: 12px; color: var(--muted); margin-top: 0.4rem; }
+    .results .toggles { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+    .results .toggles .chip { font-size: 12px; padding: 0.15rem 0.6rem; }
+    .bar-row { display: grid; grid-template-columns: minmax(110px, 210px) 1fr 52px; gap: 0.6rem; align-items: center; font-size: 13px; margin-bottom: 0.3rem; }
+    .bar-track { background: var(--surface); border-radius: 4px; height: 12px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--bar); transition: width 0.35s ease; }
+    .bar-row.mine { font-weight: 600; }
+    .bar-row.mine .bar-fill { background: var(--accent); }
+    .bar-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 
-    .project-desc {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 1.1rem;
-      line-height: 1.65;
-    }
+    .lab { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; }
+    .lab .project { padding: 1.1rem 1.25rem; }
+    .lab h3 { font-size: 15px; margin-bottom: 0.4rem; }
+    .lab p { font-size: 13.5px; color: var(--muted); }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
+    /* Timeline */
+    .timeline { list-style: none; border-left: 2px solid var(--border); margin-left: 0.4rem; }
+    .timeline > li { position: relative; padding: 0 0 2rem 1.5rem; transition: opacity 0.2s; }
+    .timeline > li:last-child { padding-bottom: 0; }
+    .timeline > li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+    .timeline > li.dim { opacity: 0.4; }
+    .timeline .when { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .timeline p { font-size: 14px; color: var(--muted); }
+    .timeline ul { font-size: 14px; padding-left: 1.1rem; margin-top: 0.5rem; }
+    .timeline details { border: 0; padding: 0; margin-top: 0.3rem; }
 
-    .tag {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 0.2rem 0.65rem;
-      border-radius: 4px;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
+    #summary-text { white-space: pre-wrap; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
 
-    /* ── About ── */
-    #about { border-bottom: 1px solid var(--border); }
+    footer { padding: 2rem; text-align: center; font-size: 13px; color: var(--muted); }
 
-    #about p {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.8;
-      margin-bottom: 1rem;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .skill-item {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      padding: 0.45rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-    }
-
-    /* ── Connect ── */
-    #connect {}
-
-    #connect p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 2rem;
-      max-width: 480px;
-      line-height: 1.7;
-    }
-
-    .connect-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-
-    .connect-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .connect-card:hover {
-      border-color: #bbb;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .connect-card .label {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .connect-card .sublabel {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* ── Footer ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      nav ul { gap: 1.25rem; }
-      section { padding: 60px 1.25rem; }
-      #hero { padding: 70px 1.25rem 60px; }
-      .project-header { flex-direction: column; gap: 0.4rem; }
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; }
+      nav ul { gap: 0.65rem; }
+      nav .logo { font-size: 15px; }
+      nav ul a { font-size: 13px; }
+      nav ul .opt { display: none; }
+      section { padding: 52px 1.1rem; }
+      .project { padding: 1.25rem; }
+      .bar-row { grid-template-columns: 1fr 48px; }
+      .bar-row span:first-child { grid-column: 1 / -1; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Nav -->
-  <nav>
-    <span class="logo">Kevin Wang</span>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#connect">Connect</a></li>
+<nav aria-label="Main">
+  <a class="logo" href="#hero">Kevin Wang</a>
+  <ul>
+    <li><a href="#explore">Projects</a></li>
+    <li class="opt"><a href="#lab">Coursework</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#connect">Connect</a></li>
+    <li><button id="theme" type="button" hidden>Dark</button></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="hero">
+  <div class="container">
+    <span class="eyebrow">UChicago Booth MBA + MS in Applied Data Science · Class of 2027</span>
+    <h1>Hi, I'm Kevin. I turn messy data into systems people can use.</h1>
+    <p>I started in <strong>investment finance with a computer science minor</strong>, then spent the next several years building cloud, data and AI solutions with customers at <strong>Amazon, Slalom, Scale AI and Databricks</strong>.</p>
+    <p>Now I'm at the University of Chicago going deeper on machine learning while learning the business side, because the model is only half the job.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="#explore">Explore my work</a>
+      <a class="btn" href="https://github.com/kwang101-cb" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/kevin-wang-b6bb95111/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:kevin_awang@yahoo.com">Email me</a>
+    </div>
+    <ul class="stats">
+      <li><b>Databricks</b><span>Team's designated expert for ML / AI workloads</span></li>
+      <li><b>650</b><span>Contractors led on LLM training data at Scale AI</span></li>
+      <li><b>10</b><span>Software engineers led at Slalom</span></li>
+      <li><b>200+</b><span>Energy customers used AI solutions I built at Amazon</span></li>
     </ul>
-  </nav>
+  </div>
+</section>
 
-  <!-- Hero -->
-  <section id="hero">
-    <div class="container">
-      <span class="eyebrow">University of Chicago · MBA + MS in Applied Data Science</span>
-      <h1>Kevin Wang</h1>
-      <p>Data scientist and MBA candidate with a focus on machine learning, time series analysis, and data engineering. I build end-to-end pipelines and analytical models that turn messy real-world data into decisions.</p>
-      <div class="hero-links">
-        <a href="https://github.com/kwang101-cb" target="_blank" class="btn btn-primary">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/kevin-wang-b6bb95111/" target="_blank" class="btn btn-outline">
-          LinkedIn
-        </a>
-      </div>
+<section id="explore">
+  <div class="container">
+    <h2>What are you looking for?</h2>
+    <p class="lede">Pick a role or a skill and the page narrows to the evidence for it.</p>
+
+    <p class="filter-label">I'm hiring for</p>
+    <div class="row" id="lenses">
+      <button type="button" class="chip" data-lens="all" aria-pressed="true">Everything</button>
+      <button type="button" class="chip" data-lens="ml" aria-pressed="false">ML / AI engineering</button>
+      <button type="button" class="chip" data-lens="data" aria-pressed="false">Data engineering &amp; science</button>
+      <button type="button" class="chip" data-lens="arch" aria-pressed="false">Solutions architecture</button>
+      <button type="button" class="chip" data-lens="pm" aria-pressed="false">Technical product / program</button>
     </div>
-  </section>
 
-  <!-- About -->
-  <section id="about">
-    <div class="container">
-      <p class="section-label">About</p>
-      <p>I'm a student at the University of Chicago Booth School of Business with a background in quantitative analysis and applied data science. My coursework and projects span machine learning, econometrics, and large-scale data pipelines.</p>
-      <p>I'm drawn to problems where data can meaningfully change how decisions get made — whether that's modeling the impact of congestion pricing on urban mobility, tracking structural breaks in global trade, or building infrastructure that makes health data actionable for policymakers.</p>
-      <div class="skills-grid">
-        <span class="skill-item">Python</span>
-        <span class="skill-item">R</span>
-        <span class="skill-item">SQL</span>
-        <span class="skill-item">PySpark</span>
-        <span class="skill-item">Databricks</span>
-        <span class="skill-item">Delta Lake</span>
-        <span class="skill-item">LightGBM</span>
-        <span class="skill-item">ARIMA / SARIMA</span>
-        <span class="skill-item">Streamlit</span>
-        <span class="skill-item">Jupyter</span>
-        <span class="skill-item">Apache Spark</span>
-        <span class="skill-item">Machine Learning</span>
-      </div>
+    <p class="filter-label">Or filter by skill (number = projects that use it)</p>
+    <div class="row" id="skills"></div>
+
+    <p id="pitch" aria-live="polite">Showing all my work. I'm strongest where machine learning, data platforms and real users meet.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2>Featured projects</h2>
+    <p class="lede">Open "How it went" for the approach, results and what didn't work.</p>
+    <div class="projects">
+
+      <article class="project" data-lens="ml pm" data-skills="Python|PyTorch|Computer Vision|Generative AI|Databricks|MLOps">
+        <div class="project-head">
+          <h3>FIFA Vision: computer vision on World Cup footage</h3>
+          <a href="https://github.com/kwang101-cb/Fifa-Vision" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <p class="meta">Team of 4 · Fall 2026</p>
+        <p>Two problems on broadcast video from the 2018 and 2022 World Cups: will this shot score, and can real match footage be redrawn as sports anime? I built the style-transfer pipeline: data preparation, CycleGAN and diffusion + LoRA training on H100 GPUs in Databricks, MLflow tracking and evaluation.</p>
+        <ul class="tags"><li>Python</li><li>PyTorch</li><li>Computer Vision</li><li>Generative AI</li><li>Databricks</li><li>MLOps</li></ul>
+        <details>
+          <summary>How it went</summary>
+          <dl>
+            <dt>Shot prediction</dt>
+            <dd>505 clips, 71 goals. An EfficientNet-B0 + LSTM on pixels alone was close to chance (ROC-AUC 0.565). Shot distance and angle beat every video model. Folds were split by match and frames cut off before the shot resolved, so celebrations couldn't leak the answer.</dd>
+            <dt>Style transfer</dt>
+            <dd>A clear trade-off: diffusion + LoRA looked most like anime but moved players and changed pitch geometry; CycleGAN preserved structure but stayed photographic.</dd>
+            <dt>What I learned</dt>
+            <dd>Inspecting the images behind the labels showed that all 382 "wide shot" anime samples came from just 6 unique pictures. Data quality, not more training, is the next fix.</dd>
+          </dl>
+          <div class="results">
+            <p class="results-title">Shot-outcome models (pooled out-of-fold)</p>
+            <table>
+              <thead><tr><th>Model</th><th>ROC-AUC</th><th>Avg precision</th></tr></thead>
+              <tbody>
+                <tr data-mine><td>Video LSTM</td><td>0.565</td><td>0.210</td></tr>
+                <tr data-mine><td>Video mean-pool</td><td>0.550</td><td>0.230</td></tr>
+                <tr data-mine><td>Video + shot geometry</td><td>0.688</td><td>0.390</td></tr>
+                <tr><td>Geometry only</td><td>0.706</td><td>0.457</td></tr>
+                <tr><td>StatsBomb xG (industry benchmark)</td><td>0.791</td><td>0.579</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Highlighted: the team's video models. Higher is better.</p>
+          </div>
+          <div class="results">
+            <p class="results-title">Style transfer (55 held-out frames)</p>
+            <table>
+              <thead><tr><th>Method</th><th data-lower>KID (style distance)</th><th>Pose PCK (players kept)</th><th>DINO (structure kept)</th></tr></thead>
+              <tbody>
+                <tr><td>Cartoon filter</td><td>0.160</td><td>0.579</td><td>0.723</td></tr>
+                <tr data-mine><td>CycleGAN</td><td>0.123</td><td>0.674</td><td>0.824</td></tr>
+                <tr><td>Diffusion base</td><td>0.107</td><td>0.346</td><td>0.632</td></tr>
+                <tr data-mine><td>Diffusion + LoRA</td><td>0.089</td><td>0.299</td><td>0.606</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Highlighted: the two models trained for this project. Switch metrics to see the trade-off.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="project" data-lens="ml" data-skills="Python|PyTorch|Deep Learning|Audio / Speech">
+        <div class="project-head">
+          <h3>Speech Emotion Recognition</h3>
+          <a href="https://github.com/ymao21/Speech-Emotion-Recognition-" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <p class="meta">Team of 4 · Machine Learning II, 2026</p>
+        <p>Classifying 8 emotions from raw audio (RAVDESS, 1,440 clips). I set up the initial pipeline and documentation, then built an LSTM over MFCC sequences to keep the timing information that averaged features throw away.</p>
+        <ul class="tags"><li>Python</li><li>PyTorch</li><li>Deep Learning</li><li>Audio / Speech</li></ul>
+        <details>
+          <summary>How it went</summary>
+          <dl>
+            <dt>Approach</dt>
+            <dd>Started from classic baselines on averaged MFCCs, then moved to sequence models: my LSTM and a teammate's CNN-BiLSTM, plus a multi-task variant.</dd>
+            <dt>Result</dt>
+            <dd>The CNN-BiLSTM reached 65.6% accuracy against 58.7% for the Random Forest baseline (chance is about 13%). My plain LSTM reached 55%, so sequence alone wasn't enough; convolutional front-end features mattered.</dd>
+            <dt>Limitation</dt>
+            <dd>The split is random rather than by speaker, so these scores likely overstate performance on new voices.</dd>
+          </dl>
+          <div class="results">
+            <p class="results-title">Test-set performance</p>
+            <table>
+              <thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th></tr></thead>
+              <tbody>
+                <tr><td>Logistic regression</td><td>0.427</td><td>0.409</td></tr>
+                <tr><td>Multi-task network</td><td>0.413</td><td>0.380</td></tr>
+                <tr data-mine><td>LSTM on MFCC sequences</td><td>0.550</td><td>0.520</td></tr>
+                <tr><td>Dense network (MLP)</td><td>0.566</td><td>0.540</td></tr>
+                <tr><td>Random Forest</td><td>0.587</td><td>0.547</td></tr>
+                <tr><td>CNN-BiLSTM</td><td>0.656</td><td>0.649</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Highlighted: my sequence model.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="project" data-lens="data arch pm" data-skills="Python|SQL|PySpark|Databricks|Delta Lake|Data Engineering|Streamlit">
+        <div class="project-head">
+          <h3>Public Health Data Platform (CDC BRFSS)</h3>
+          <a href="https://github.com/kwang101-cb/DataEngineering_Final" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <p class="meta">Team project · Data Engineering Platforms, Spring 2026</p>
+        <p>A bronze → silver → gold pipeline on Databricks Unity Catalog over 457K survey responses, ending in a star schema and a dashboard that shows health departments where prevention dollars could matter most. I worked on ingestion, SQL and the Streamlit app.</p>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li><li>Delta Lake</li><li>Data Engineering</li><li>Streamlit</li></ul>
+        <details>
+          <summary>How it went</summary>
+          <dl>
+            <dt>Problem</dt>
+            <dd>Chronic-disease prevention budgets are often spread evenly instead of targeted by risk.</dd>
+            <dt>Build</dt>
+            <dd>CDC survey data (345 variables) joined with county social vulnerability and Medicaid expansion data, modeled into dimensions and a fact table, deployed with Databricks Asset Bundles.</dd>
+            <dt>Output</dt>
+            <dd>Five dashboard views: overview, geography, demographics, behavioral risk and preventive care gaps.</dd>
+          </dl>
+        </details>
+      </article>
+
+      <article class="project" data-lens="ml data pm" data-skills="Python|Machine Learning|Forecasting|Causal Inference">
+        <div class="project-head">
+          <h3>NYC Congestion Pricing: demand and elasticity</h3>
+          <a href="https://github.com/kwang101-cb/ML1-FinalProject" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <p class="meta">Team project · Machine Learning I, 2026</p>
+        <p>How did riders respond to Manhattan's new congestion fee? We modeled 2024–2025 taxi trip data to forecast demand and estimate price sensitivity. I handled the initial data load, PCA and demand-impact modeling.</p>
+        <ul class="tags"><li>Python</li><li>Machine Learning</li><li>Forecasting</li><li>Causal Inference</li></ul>
+        <details>
+          <summary>How it went</summary>
+          <dl>
+            <dt>Approach</dt>
+            <dd>Clustering for zone behavior, gradient boosting for demand, and difference-in-differences to isolate the effect of the policy.</dd>
+            <dt>Result</dt>
+            <dd>The team's LightGBM demand model explained 87% of variation in log demand. Estimated elasticity moved from −0.34 before the fee to −0.46 after: riders became somewhat more price sensitive.</dd>
+          </dl>
+        </details>
+      </article>
+
+      <article class="project" data-lens="data ml" data-skills="R|Forecasting|Statistics">
+        <div class="project-head">
+          <h3>Forecasting US Imports from China, 1985–2025</h3>
+          <a href="https://github.com/kwang101-cb/Timeseries-FinalProject" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <p class="meta">Team of 3 · Time Series Analysis, 2026</p>
+        <p>Forty years of monthly trade data through tariff waves, a trade war and a pandemic. I built the dynamic harmonic regression and the ARIMAX model with a COVID intervention term.</p>
+        <ul class="tags"><li>R</li><li>Forecasting</li><li>Statistics</li></ul>
+        <details>
+          <summary>How it went</summary>
+          <dl>
+            <dt>Setup</dt>
+            <dd>Box-Cox transform, train on 1985–2020, test on 2021–2025.</dd>
+            <dt>Result</dt>
+            <dd>A seasonal ARIMA(2,1,1)(2,1,0) generalized better than both of my more elaborate models. Extra structure has to earn its place out of sample.</dd>
+          </dl>
+          <div class="results">
+            <p class="results-title">Out-of-sample error (lower is better)</p>
+            <table>
+              <thead><tr><th>Model</th><th data-lower>Test RMSE (Box-Cox scale)</th></tr></thead>
+              <tbody>
+                <tr><td>Seasonal ARIMA</td><td>0.786</td></tr>
+                <tr data-mine><td>ARIMAX with intervention</td><td>1.144</td></tr>
+                <tr data-mine><td>Dynamic harmonic regression</td><td>1.457</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Highlighted: models I built.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="project" data-lens="arch pm" data-skills="TypeScript|SQL|APIs|OAuth">
+        <div class="project-head">
+          <h3>Charter: sales CRM backend</h3>
+          <a href="https://github.com/kwang101-cb/charter-backend" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <p class="meta">Personal project · 2025</p>
+        <p>A GraphQL API for managing accounts, stakeholders and the sales pipeline from discovery to close, with Google, Microsoft and Zoom integrations. It comes straight from years of working alongside sales teams.</p>
+        <ul class="tags"><li>TypeScript</li><li>SQL</li><li>APIs</li><li>OAuth</li></ul>
+        <details>
+          <summary>How it went</summary>
+          <dl>
+            <dt>Stack</dt>
+            <dd>Node.js, Express, Apollo Server, PostgreSQL with Prisma, OAuth 2.0 and JWT authentication.</dd>
+          </dl>
+        </details>
+      </article>
+
+      <article class="project" data-lens="arch" data-skills="TypeScript|Cloud / AWS|CI/CD">
+        <div class="project-head">
+          <h3>Our wedding website</h3>
+          <a href="https://github.com/kwang101-cb/katkev-wedding" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <p class="meta">Personal project · the one with the highest stakes</p>
+        <p>Why use a template when you can build it? A React site with travel details, photos and RSVPs flowing into Google Sheets, deployed to AWS S3 + CloudFront through GitHub Actions.</p>
+        <ul class="tags"><li>TypeScript</li><li>Cloud / AWS</li><li>CI/CD</li></ul>
+      </article>
+
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Projects -->
-  <section id="projects">
-    <div class="container">
-      <p class="section-label">Projects</p>
-      <div class="project-grid">
-
-        <div class="project-card">
-          <div class="project-header">
-            <span class="project-title">BRFSS Public Health Data Pipeline</span>
-            <a href="https://github.com/kwang101-cb/DataEngineering_Final" target="_blank" class="project-link">View on GitHub ↗</a>
-          </div>
-          <p class="project-desc">
-            Built a full medallion-architecture (bronze → silver → gold) data pipeline on Databricks Unity Catalog using the CDC's Behavioral Risk Factor Surveillance System (457K respondent records, 345 variables). Produced three downstream outputs — a behavioral risk clustering analysis, a state-level benchmarking dashboard, and a preventive care gap report — packaged as an interactive Streamlit app to help public health departments allocate chronic disease prevention budgets more effectively.
-          </p>
-          <div class="tags">
-            <span class="tag">PySpark</span>
-            <span class="tag">Databricks</span>
-            <span class="tag">Delta Lake</span>
-            <span class="tag">Streamlit</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Data Engineering</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-header">
-            <span class="project-title">NYC Taxi Demand & Congestion Pricing Analysis</span>
-            <a href="https://github.com/kwang101-cb/ML1-FinalProject" target="_blank" class="project-link">View on GitHub ↗</a>
-          </div>
-          <p class="project-desc">
-            Applied machine learning techniques to NYC TLC trip-level data (2024–2025) to model the behavioral and demand effects of the city's new congestion pricing policy. Built LightGBM models for demand forecasting and developed a price elasticity model to quantify how fare sensitivity varies across trip types, times of day, and city zones.
-          </p>
-          <div class="tags">
-            <span class="tag">LightGBM</span>
-            <span class="tag">Python</span>
-            <span class="tag">Price Elasticity</span>
-            <span class="tag">Forecasting</span>
-            <span class="tag">EDA</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-header">
-            <span class="project-title">US–China Trade: Time Series Analysis (1985–2025)</span>
-            <a href="https://github.com/kwang101-cb/Timeseries-FinalProject" target="_blank" class="project-link">View on GitHub ↗</a>
-          </div>
-          <p class="project-desc">
-            Analyzed 40 years of monthly US goods imports from China (FRED IMPCH series) using ARIMA, exponential smoothing, and state-space models. The analysis identifies structural breaks tied to tariff waves, the 2018–2019 trade war, and pandemic-era supply chain disruptions, separating seasonal patterns from long-run trend shifts in bilateral trade volume.
-          </p>
-          <div class="tags">
-            <span class="tag">R</span>
-            <span class="tag">ARIMA</span>
-            <span class="tag">Exponential Smoothing</span>
-            <span class="tag">State-Space Models</span>
-            <span class="tag">FRED Data</span>
-          </div>
-        </div>
-
-
-        <div class="project-card">
-          <div class="project-header">
-            <span class="project-title">Charter — Sales CRM Backend</span>
-            <a href="https://github.com/kwang101-cb/charter-backend" target="_blank" class="project-link">View on GitHub ↗</a>
-          </div>
-          <p class="project-desc">
-            Built a GraphQL API server powering Charter, a sales management platform for customer relationship and pipeline tracking. The backend handles stakeholder management, opportunity tracking from discovery through close, and OAuth integrations with Google (Calendar, Gmail), Microsoft (Outlook), and Zoom. Designed with a PostgreSQL + Prisma ORM data layer and JWT authentication.
-          </p>
-          <div class="tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">GraphQL</span>
-            <span class="tag">Apollo Server</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Prisma</span>
-            <span class="tag">OAuth 2.0</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-header">
-            <span class="project-title">Personal Wedding Website</span>
-            <a href="https://github.com/kwang101-cb/katkev-wedding" target="_blank" class="project-link">View on GitHub ↗</a>
-          </div>
-          <p class="project-desc">
-            Designed and deployed a custom single-page wedding website with React, TypeScript, and Vite. The site features pre-built routing for details, RSVP, and travel pages, config-driven personalization (colors, content, images via <code>siteConfig.ts</code>), and Google Sheets integration for RSVP management. Deployed on AWS via S3 + CloudFront with a GitHub Actions CI/CD workflow.
-          </p>
-          <div class="tags">
-            <span class="tag">React</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">Vite</span>
-            <span class="tag">AWS S3</span>
-            <span class="tag">CloudFront</span>
-            <span class="tag">GitHub Actions</span>
-          </div>
-        </div>
-
-      </div>
+<section id="lab">
+  <div class="container">
+    <h2>From the classroom</h2>
+    <p class="lede">Smaller builds from my UChicago coursework that round out the picture.</p>
+    <div class="lab">
+      <article class="project" data-lens="ml" data-skills="Python|PyTorch|Computer Vision|Search / RAG">
+        <h3>Multimodal product search</h3>
+        <p>CLIP vs DINOv2 over ~800 product listings. DINOv2 won image-to-image retrieval (92% vs 88% precision@1), with failure analysis.</p>
+      </article>
+      <article class="project" data-lens="ml" data-skills="Python|PyTorch|NLP / LLMs|Deep Learning">
+        <h3>Transformers and NLP</h3>
+        <p>XLM-RoBERTa language identification across 20 languages (99.7% test accuracy), token classification, and a Spanish-to-English translation transformer.</p>
+      </article>
+      <article class="project" data-lens="ml arch" data-skills="Python|NLP / LLMs|Search / RAG|Generative AI">
+        <h3>Retrieval-augmented generation</h3>
+        <p>Extended a RAG pipeline to new document sets and reasoned through how to scale similarity search past brute force.</p>
+      </article>
+      <article class="project" data-lens="ml" data-skills="Python|PyTorch|Reinforcement Learning|Deep Learning">
+        <h3>Reinforcement learning</h3>
+        <p>Cross-entropy method, value iteration, tabular Q-learning and a deep Q-network experiment on Atari Pong.</p>
+      </article>
+      <article class="project" data-lens="ml" data-skills="Python|PyTorch|Deep Learning|Machine Learning|Generative AI">
+        <h3>ML from the ground up</h3>
+        <p>A neural network in plain NumPy, collaborative filtering, variational autoencoders, and grid vs random vs Bayesian tuning.</p>
+      </article>
+      <article class="project" data-lens="data pm" data-skills="Python|Optimization|Simulation|Statistics">
+        <h3>Optimization and simulation</h3>
+        <p>Vaccine distribution networks, inventory allocation under uncertainty, and SimPy models of restaurant and pandemic operations.</p>
+      </article>
+      <article class="project" data-lens="data arch" data-skills="Python|SQL|Data Engineering|APIs">
+        <h3>Data platforms</h3>
+        <p>Dimensional warehouse design, Neo4j graph queries, API ingestion and web scraping.</p>
+      </article>
     </div>
-  </section>
+    <p id="empty" class="lede" hidden>No coursework items for this filter; see the featured projects above.</p>
+  </div>
+</section>
 
-  <!-- Connect -->
-  <section id="connect">
-    <div class="container">
-      <p class="section-label">Connect</p>
-      <p>Open to conversations about data science, analytics, and where I can contribute. Feel free to reach out or follow along on LinkedIn and GitHub.</p>
-      <div class="connect-links">
-        <a href="mailto:kevin_awang@yahoo.com" class="connect-card">
-          <span class="label">Email</span>
-          <span class="sublabel">kevin_awang@yahoo.com</span>
-        </a>
-        <a href="https://www.linkedin.com/in/kevin-wang-b6bb95111/" target="_blank" class="connect-card">
-          <span class="label">LinkedIn</span>
-          <span class="sublabel">Posts, updates & experience</span>
-        </a>
-        <a href="https://github.com/kwang101-cb" target="_blank" class="connect-card">
-          <span class="label">GitHub</span>
-          <span class="sublabel">Code & projects</span>
-        </a>
-      </div>
+<section id="journey">
+  <div class="container">
+    <h2>My journey</h2>
+    <p class="lede">Austin to Seattle to San Francisco to Chicago.</p>
+    <ol class="timeline">
+      <li data-lens="ml data arch pm">
+        <span class="when">2025 – 2027</span>
+        <h3>University of Chicago: MBA (Booth) + MS in Applied Data Science</h3>
+        <p>Joint degree. Machine learning, time series, data engineering, computer vision and decision modeling.</p>
+      </li>
+      <li data-lens="ml data arch pm">
+        <span class="when">Jan 2024 – Present</span>
+        <h3>Delivery Solutions Architect · Databricks</h3>
+        <p>Helping customers put data, ML and AI workloads into practice.</p>
+        <details><summary>Highlights</summary><ul>
+          <li>Team's designated subject-matter expert for ML / AI workloads</li>
+          <li>Built custom features and services that led energy clients to migrate their data to Databricks</li>
+          <li>Turned customer feedback into new features with engineering and product</li>
+        </ul></details>
+      </li>
+      <li data-lens="ml pm">
+        <span class="when">Jul – Oct 2023</span>
+        <h3>Technical Project Manager, Generative AI · Scale AI</h3>
+        <p>Human data for large language models.</p>
+        <details><summary>Highlights</summary><ul>
+          <li>Led 650 contractors labeling sensitive, specialized training data</li>
+          <li>Changed the labeling process to improve accuracy by up to 20% on specialized use cases</li>
+        </ul></details>
+      </li>
+      <li data-lens="arch pm">
+        <span class="when">2021 – 2023</span>
+        <h3>Principal · Slalom Consulting</h3>
+        <p>Software and cloud delivery for clients.</p>
+        <details><summary>Highlights</summary><ul>
+          <li>Led a team of 10 software engineers delivering custom integrations</li>
+          <li>Set software architecture and worked with executive leadership on strategy</li>
+          <li>Designed solutions that helped close client deals with the sales team</li>
+        </ul></details>
+      </li>
+      <li data-lens="arch ml data">
+        <span class="when">2019 – 2021</span>
+        <h3>Solutions Architect · Amazon</h3>
+        <p>Cloud and AI for the energy industry.</p>
+        <details><summary>Highlights</summary><ul>
+          <li>Built AI solutions used by 200+ energy customers to store and process seismic data</li>
+          <li>First among my starting cohort to be promoted (16 months)</li>
+        </ul></details>
+      </li>
+      <li data-lens="data">
+        <span class="when">2015 – 2019</span>
+        <h3>The University of Texas at Austin</h3>
+        <p>BBA in Investment Finance, minor in Computer Science. Joe Martin and Texas Exes scholarships.</p>
+      </li>
+    </ol>
+    <p class="lede" style="margin:2rem 0 0">Also: Harvard CORe program, graduated with honors (2023) · Google Cloud and AWS certifications (2019–2024).</p>
+  </div>
+</section>
+
+<section id="quick">
+  <div class="container">
+    <h2>The 30-second version</h2>
+    <p class="lede">For recruiters in a hurry and the AI assistants helping them. Also available as <a href="llms.txt">plain text</a>.</p>
+    <div id="summary-text">Name: Kevin Wang
+Now: MBA (Booth) + MS Applied Data Science, University of Chicago, 2025-2027
+Before: Databricks (Delivery Solutions Architect), Scale AI (Technical PM, GenAI), Slalom (Principal), Amazon (Solutions Architect)
+Strengths: ML / AI solutions, data platforms (Databricks, Spark, SQL), cloud architecture, leading technical teams
+Hands-on: Python, PyTorch, SQL, PySpark, R, TypeScript
+Project areas: computer vision, generative AI, speech, forecasting, causal inference, data engineering
+Code: https://github.com/kwang101-cb
+Contact: kevin_awang@yahoo.com</div>
+    <button type="button" class="btn" id="copy" hidden>Copy summary</button>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="container">
+    <h2>Let's talk</h2>
+    <p class="lede">I'm open to conversations about ML, data, product and where I can contribute.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="mailto:kevin_awang@yahoo.com">kevin_awang@yahoo.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/kevin-wang-b6bb95111/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/kwang101-cb" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    Kevin Wang · University of Chicago · MBA + MS in Applied Data Science
-  </footer>
+</main>
+
+<footer>Kevin Wang · Chicago · University of Chicago MBA + MS in Applied Data Science</footer>
+
+<script>
+(function () {
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  /* Theme */
+  const themeBtn = document.getElementById('theme');
+  const setTheme = t => {
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+  };
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.hidden = false;
+  themeBtn.onclick = () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  };
+
+  /* Role and skill filters */
+  const items = $$('.project');
+  const jobs = $$('.timeline > li');
+  const pitch = document.getElementById('pitch');
+  const skillsBox = document.getElementById('skills');
+  const lensButtons = $$('#lenses .chip');
+  const pitches = {
+    all: "Showing all my work. I'm strongest where machine learning, data platforms and real users meet.",
+    ml: "ML / AI: hands-on with PyTorch across vision, speech, NLP and generative models, ran GenAI training-data operations at Scale AI, and was my Databricks team's ML / AI expert.",
+    data: "Data: pipelines in PySpark and SQL on Databricks, plus forecasting and causal analysis, with a finance background for framing the question.",
+    arch: "Solutions architecture: customer-facing roles at Amazon, Slalom and Databricks, designing cloud and data solutions and helping sales teams win.",
+    pm: "Technical product / program: led 650 contractors and a 10-engineer team, turned customer feedback into product features, and I'm completing an MBA at Booth."
+  };
+
+  const count = {};
+  items.forEach(i => i.dataset.skills.split('|').forEach(s => count[s] = (count[s] || 0) + 1));
+  const skillButtons = Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b)).map(name => {
+    const b = el('button', 'chip', name);
+    b.type = 'button';
+    b.dataset.skill = name;
+    b.setAttribute('aria-pressed', 'false');
+    b.append(el('small', '', count[name]));
+    b.onclick = () => apply(b.getAttribute('aria-pressed') === 'true' ? { lens: 'all' } : { skill: name });
+    skillsBox.append(b);
+    return b;
+  });
+
+  /* Keep the list short: one-off skills sit behind a toggle */
+  const rare = skillButtons.filter(b => count[b.dataset.skill] === 1);
+  const more = el('button', 'chip', '+ ' + rare.length + ' more');
+  more.type = 'button';
+  more.setAttribute('aria-expanded', 'false');
+  const showRare = open => {
+    rare.forEach(b => b.hidden = !open && b.getAttribute('aria-pressed') !== 'true');
+    more.textContent = open ? 'Show fewer' : '+ ' + rare.length + ' more';
+    more.setAttribute('aria-expanded', String(open));
+  };
+  more.onclick = () => showRare(more.getAttribute('aria-expanded') !== 'true');
+  skillsBox.append(more);
+  showRare(false);
+
+  function apply({ lens, skill }) {
+    lensButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lens === lens)));
+    skillButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skill === skill)));
+    let shown = 0;
+    items.forEach(i => {
+      const ok = skill ? i.dataset.skills.split('|').includes(skill)
+                       : lens === 'all' || i.dataset.lens.split(' ').includes(lens);
+      i.hidden = !ok;
+      if (ok) shown++;
+    });
+    jobs.forEach(j => j.classList.toggle('dim', !!lens && lens !== 'all' && !j.dataset.lens.split(' ').includes(lens)));
+    document.getElementById('empty').hidden = $$('.lab .project').some(p => !p.hidden);
+    showRare(more.getAttribute('aria-expanded') === 'true');
+
+    const filtered = skill || lens !== 'all';
+    pitch.textContent = (skill ? skill + ': shown in' : pitches[lens]) + ' ';
+    if (filtered) {
+      const a = el('a', '', shown + (shown === 1 ? ' project' : ' projects') + ' ↓');
+      a.href = $$('#projects .project').some(p => !p.hidden) ? '#projects' : '#lab';
+      pitch.append(a);
+    }
+  }
+
+  lensButtons.forEach(b => b.onclick = () => apply({ lens: b.dataset.lens }));
+
+  $$('.tags li').forEach(li => {
+    const name = li.textContent;
+    const b = el('button', '', name);
+    b.type = 'button';
+    b.title = 'Show all projects using ' + name;
+    b.onclick = () => {
+      apply({ skill: name });
+      document.getElementById('explore').scrollIntoView();
+    };
+    li.replaceChildren(b);
+  });
+
+  /* Turn result tables into switchable bar charts */
+  $$('.results table').forEach(table => {
+    const heads = $$('thead th', table).slice(1);
+    const rows = $$('tbody tr', table).map(tr => ({
+      mine: tr.hasAttribute('data-mine'),
+      cells: $$('td', tr).map(td => td.textContent)
+    }));
+    const toggles = el('div', 'toggles');
+    const chart = el('div');
+    const bars = rows.map(r => {
+      const row = el('div', 'bar-row' + (r.mine ? ' mine' : ''));
+      const track = el('span', 'bar-track');
+      const fill = el('div', 'bar-fill');
+      const value = el('span');
+      track.append(fill);
+      row.append(el('span', '', r.cells[0]), track, value);
+      chart.append(row);
+      return { fill, value };
+    });
+    const hint = el('p', 'note');
+    const show = m => {
+      const values = rows.map(r => parseFloat(r.cells[m + 1]));
+      const max = Math.max(...values);
+      bars.forEach((b, i) => {
+        b.fill.style.width = (values[i] / max * 100) + '%';
+        b.value.textContent = rows[i].cells[m + 1];
+      });
+      hint.textContent = heads[m].textContent + ': ' + (heads[m].hasAttribute('data-lower') ? 'lower' : 'higher') + ' is better.';
+      $$('button', toggles).forEach((b, i) => b.setAttribute('aria-pressed', String(i === m)));
+    };
+    heads.forEach((h, m) => {
+      const b = el('button', 'chip', h.textContent);
+      b.type = 'button';
+      b.onclick = () => show(m);
+      toggles.append(b);
+    });
+    table.hidden = true;
+    table.before(toggles, chart, hint);
+    show(0);
+  });
+
+  /* Copy summary */
+  const copy = document.getElementById('copy');
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.onclick = () => navigator.clipboard.writeText(document.getElementById('summary-text').textContent)
+      .then(() => copy.textContent = 'Copied ✓')
+      .catch(() => copy.textContent = 'Select the text to copy');
+  }
+})();
+</script>
 
 </body>
 </html>
