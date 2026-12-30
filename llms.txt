@@ -27,6 +27,7 @@
 - [Public Health Data Platform](https://github.com/kwang101-cb/DataEngineering_Final) (team): medallion pipeline on Databricks over 457K CDC survey responses, star schema and Streamlit dashboard. Kevin worked on ingestion, SQL and the app.
 - [NYC Congestion Pricing](https://github.com/kwang101-cb/ML1-FinalProject) (team): demand forecasting and price elasticity on taxi data. Kevin handled initial data load, PCA and demand-impact modeling.
 - [US Imports from China forecasting](https://github.com/kwang101-cb/Timeseries-FinalProject) (team of 3): 1985-2025 time series in R. Kevin built dynamic harmonic regression and ARIMAX intervention models; seasonal ARIMA performed best.
+- Journey on the Silk Road (personal, in development): hand-drawn 2D wushu action platformer in Godot 4 / GDScript. Parry-and-counter combat driven by color-coded attack glyphs; playable six-area demo ending in a boss fight. Python tools generate the ink scenery and synthesize the score; 15 headless regression suites and a deterministic full-demo replay. Screenshots and gameplay GIF on the website.
 - [Charter CRM backend](https://github.com/kwang101-cb/charter-backend) (personal): TypeScript GraphQL API with PostgreSQL and OAuth integrations.
 - [Wedding website](https://github.com/kwang101-cb/katkev-wedding) (personal): React and TypeScript on AWS S3 + CloudFront with GitHub Actions.
 

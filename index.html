@@ -145,6 +145,15 @@
     details dt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-top: 0.9rem; }
     details dd { font-size: 14px; }
 
+    /* Screenshots */
+    .media { margin: 0 0 1rem; }
+    .media img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
+    .media figcaption { font-size: 12px; color: var(--muted); margin-top: 0.35rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; list-style: none; margin-top: 1rem; }
+    .gallery a { display: block; }
+    .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
+    .gallery a:hover img { border-color: var(--accent); }
+
     /* Result charts (plain tables without JavaScript) */
     .results { margin-top: 1.1rem; }
     .results-title { font-size: 13px; font-weight: 600; margin-bottom: 0.4rem; }
@@ -190,6 +199,7 @@
       .project { padding: 1.25rem; }
       .bar-row { grid-template-columns: 1fr 48px; }
       .bar-row span:first-child { grid-column: 1 / -1; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -408,6 +418,40 @@
             </table>
             <p class="note">Highlighted: models I built.</p>
           </div>
+        </details>
+      </article>
+
+      <article class="project" data-lens="pm" data-skills="Godot|GDScript|Python|Game Development|Testing">
+        <div class="project-head">
+          <h3>Journey on the Silk Road: a wushu action game</h3>
+        </div>
+        <p class="meta">Personal project · in development, 2026</p>
+        <figure class="media">
+          <img src="assets/silk-road/bell-keeper.gif" width="640" height="360" loading="lazy" alt="Gameplay: the staff fighter parries the Bell Keeper's attacks, breaks its guard and lands a counter in a temple hall of bronze bells." />
+          <figcaption>Boss fight against the Bell Keeper: read the glyph, parry or evade, then counter.</figcaption>
+        </figure>
+        <p>A hand-drawn 2D action platformer in Godot, inspired by <em>Hollow Knight</em> and set in an ink-and-watercolor East Asian world. A young staff fighter learns to read an opponent's stance, parry and counter. The playable demo, <em>Valley Ascent: The Mountain Monastery</em>, climbs through six areas to a duel with the Bell Keeper.</p>
+        <ul class="tags"><li>Godot</li><li>GDScript</li><li>Python</li><li>Game Development</li><li>Testing</li></ul>
+        <ul class="gallery">
+          <li><a href="assets/silk-road/title.jpg" target="_blank"><img src="assets/silk-road/title.jpg" width="1280" height="720" loading="lazy" alt="Title screen: Valley Ascent, The Mountain Monastery, over a misty mountain village at dusk." /></a></li>
+          <li><a href="assets/silk-road/village.jpg" target="_blank"><img src="assets/silk-road/village.jpg" width="1280" height="720" loading="lazy" alt="Lantern Street: the player parries a bandit in a lantern-lit village." /></a></li>
+          <li><a href="assets/silk-road/incense.jpg" target="_blank"><img src="assets/silk-road/incense.jpg" width="1280" height="720" loading="lazy" alt="Incense Court: a monk telegraphs an attack inside a red lacquered hall with moon windows." /></a></li>
+          <li><a href="assets/silk-road/cloud.jpg" target="_blank"><img src="assets/silk-road/cloud.jpg" width="1280" height="720" loading="lazy" alt="Cloud Crossing: the player uses the Cloud Step double jump between platforms in the rain." /></a></li>
+          <li><a href="assets/silk-road/garden.jpg" target="_blank"><img src="assets/silk-road/garden.jpg" width="1280" height="720" loading="lazy" alt="Hanging Garden: the player leaps between pagoda rooftops among bamboo toward a hidden Vitality upgrade." /></a></li>
+          <li><a href="assets/silk-road/sunset.jpg" target="_blank"><img src="assets/silk-road/sunset.jpg" width="1280" height="720" loading="lazy" alt="Still Point: a pine silhouette against the setting sun beside the rest shrine before the boss." /></a></li>
+        </ul>
+        <details>
+          <summary>How it went</summary>
+          <dl>
+            <dt>Combat</dt>
+            <dd>Every enemy attack shows a glyph whose ring closes just before impact. White means parry, yellow means crouch and parry, red means evade. A clean defense opens a counter, and the Bell Keeper has to have its guard broken before it takes damage.</dd>
+            <dt>Build</dt>
+            <dd>Godot 4 and GDScript for the game. Python tools generate the ink scenery (NumPy, Pillow, OpenCV) and synthesize the original score and sound effects, so there are no third-party samples. Release scripts export macOS and Windows builds.</dd>
+            <dt>Testing</dt>
+            <dd>15 headless regression suites, plus a deterministic input replay that plays the demo from start to finish with no shortcuts. The GIF and screenshots here come from that replay.</dd>
+            <dt>Next</dt>
+            <dd>Human playtesting on keyboard and controller, final character art and verifying the Windows build.</dd>
+          </dl>
         </details>
       </article>
 
